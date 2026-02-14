@@ -1,0 +1,77 @@
+{% extends "students/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header">
+            <a href="{% url 'add-student' %}" class="btn btn-primary">  Add Student</a> 
+                
+
+            
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                {{ form.name.errors }}
+                <input type="text" name="name" class="form-control {% if form.name.errors %}is-invalid{% endif %}" id="name" value= "{{ form.name.value|default_if_none:''}}" required />
+                {% for error in form.name.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                 {% endfor %}
+              </div>
+
+
+
+
+                <div class="mb-3">
+                <label for="class_name" class="form-label">Class</label>
+                {{ form.class_name.errors }}
+                <input type="text" name="class_name" class="form-control {% if form.class_name.errors %}is-invalid{% endif %}" id="class_name" value= "{{ form.class_name.value|default_if_none:''}}" required />
+                {% for error in form.class_name.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                 {% endfor %}
+              </div>
+
+
+                 <div class="mb-3">
+                <label for="contactEmail" class="form-label">Your Email</label>
+                {{ form.email.errors }}
+                <input type="email" name="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" id="contactEmail" value= "{{ form.email.value|default_if_none:''}}" required />
+                {% for error in form.email.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                 {% endfor %}
+              </div>
+
+              <div class="mb-3">
+    <label class="form-label">Status</label>
+    {{ form.status.errors }}
+    <select name="status" class="form-control">
+        <option value="Active" {% if form.status.value == "Active" %}selected{% endif %}>Active</option>
+        <option value="Inactive" {% if form.status.value == "Inactive" %}selected{% endif %}>Inactive</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Fees</label>
+    {{ form.fees.errors }}
+    <select name="fees" class="form-control">
+        <option value="Paid" {% if form.fees.value == "Paid" %}selected{% endif %}>Paid</option>
+        <option value="Pending" {% if form.fees.value == "Pending" %}selected{% endif %}>Pending</option>
+    </select>
+</div>
+
+
+            
+                <button type="submit" class="btn btn-success">
+                    Save Student
+                </button>
+                <a href="{% url 'student-list' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

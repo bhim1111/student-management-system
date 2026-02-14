@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4">
+    <a class="navbar-brand fw-bold text-danger" href="#">Student Management</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="d-flex align-items-center ms-auto">
+        {% if user.is_authenticated %}
+            <span class="me-3 fw-semibold">Welcome, {{ user.username }}</span>
+
+            <!-- Secure Logout -->
+            <form action="{% url 'logout' %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-danger btn-sm">Login</a>
+        {% endif %}
+    </div>
+</nav>
